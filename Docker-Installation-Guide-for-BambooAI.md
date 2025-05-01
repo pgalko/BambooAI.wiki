@@ -1,4 +1,4 @@
-# Docker Installation Guide for BambooAI
+
 *Cross-platform instructions for Windows, Mac, and Linux*
 
 ## Introduction
