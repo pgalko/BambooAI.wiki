@@ -84,11 +84,10 @@ Prerequisites:
    
    Add the following content to docker-compose.yml:
    ```yaml
-   version: '3.8'
    services:
      bambooai-webapp:
        image: pgalko/bambooai:latest
-       container_name: bambooai-webapp
+       container_name: bambooai
        volumes:
          # Mount configuration files
          - ./web_app/.env:/app/web_app/.env
