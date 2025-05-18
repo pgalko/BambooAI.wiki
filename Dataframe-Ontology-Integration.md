@@ -1,4 +1,4 @@
-# Ontology-Driven Data Analysis with BambooAI: Structure and Application 
+# Knowledge Graph-Driven Data Analysis with BambooAI: Structure and Application 
 
 **Objective:** To significantly enhance the accuracy, reliability, and domain-relevance of AI-driven data analysis by grounding Large Language Models (LLMs) with formally defined domain knowledge.
 
@@ -18,7 +18,7 @@ The **sports and performance science domain** is a prime example. It involves da
 
 ## 2. The Solution: BambooAI's Dataframe Ontology
 
-BambooAI introduces a powerful mechanism to address these challenges: **custom dataframe ontologies**. An ontology is a formal, explicit specification of a shared conceptualization. In simpler terms for this context, it's a way to define:
+BambooAI introduces a powerful mechanism to address these challenges: **custom dataframe ontologies**. An ontology is a formal, explicit specification of a shared conceptualization. In simpler terms for this context, it's a way to define the structure, concepts, relationships, and rules within your specific data domain. **Think of it as the blueprint or schema that defines how a knowledge graph for your domain would be structured.** By providing BambooAI with an ontology (in `.ttl` RDF/OWL format), you equip it with this structured "cheat sheet" specific to your analytical domain. The system then uses this ontology to build a task-specific, graph-like understanding to guide its analysis.
 
 *   The **types of data** you're working with (e.g., `Activity`, `WellnessMeasurement`, `FinancialTransaction`).
 *   The **properties and attributes** of that data (e.g., `Heartrate` is measured in `BPM`, `Power` is `DirectlyMeasured`, `TransactionAmount` has a `Currency`).
