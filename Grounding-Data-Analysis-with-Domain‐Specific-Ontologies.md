@@ -20,24 +20,18 @@ The **sports and performance science domain** is a prime example. It involves da
 
 BambooAI introduces a powerful mechanism to address these challenges: **custom dataframe ontologies**. An ontology is a formal, explicit specification of a shared conceptualization. In simpler terms for this context, it's a way to define the structure, concepts, relationships, and rules within your specific data domain. **Think of it as the blueprint or schema that defines how a knowledge graph for your domain would be structured.** By providing BambooAI with an ontology (in `.ttl` RDF/OWL format), you equip it with this structured "cheat sheet" specific to your analytical domain. The system then uses this ontology to build a task-specific, graph-like understanding to guide its analysis.
 
-*   The **types of data** you're working with (e.g., `Activity`, `WellnessMeasurement`, `FinancialTransaction`).
-*   The **properties and attributes** of that data (e.g., `Heartrate` is measured in `BPM`, `Power` is `DirectlyMeasured`, `TransactionAmount` has a `Currency`).
-*   The **relationships** between different pieces of data (e.g., an `Activity` `containsSegment`s, a `Date` key in wellness data `hasRelation` to an `ActivityDataframeIndex`, a `Customer` `hasMany` `Orders`).
-*   **Domain-specific functions** and how they are computed, including their required inputs and expected outputs (e.g., `calculateHRDrift` requires `Datetime`, `Heartrate`, and `Power`; `calculateLoanAmortization` requires `principal`, `interestRate`, `term`).
-
-By providing BambooAI with an ontology (in `.ttl` RDF/OWL format), you equip it with a structured "cheat sheet" or "expert notes" specific to your analytical domain. This acts as a semantic layer, bridging the gap between the raw data and the LLM's understanding.
-
 ### 2.1. Ontology Structure and Content (Sports & Performance Example)
 
-Our example ontology for sports and performance data illustrates key components:
+To make this concept more concrete, BambooAI includes a sample ontology specifically designed for the **sports and performance science domain**. This file, named `Sports_Data_Ontology.ttl`, can be found in the `web_app/ontologies/` directory of the repository ([view it here](https://github.com/pgalko/BambooAI/tree/main/web_app/ontologies/Sports_Data_Ontology.ttl)). This example, which we will refer to throughout this section, serves as a practical template and illustrates how to define:
 
 *   **Classes (`owl:Class`):** Define the main concepts or categories of things in your domain.
     *   Data containers: `:ActivityDataframe`, `:WellnessDataframe`
-    *   Data records/entities: `:Activity`, `:Segment`, `:WellnessMeasurement`
+    *   Data records/entities: `:Activity`, `:Segment`, `:ActivityMeasurement`, `:WellnessMeasurement`
     *   Measurement types: `:DirectlyMeasured`, `:Derived`, `:PreComputed` (describing how a value is obtained)
     *   Measurement categories: `:Metabolic`, `:Mechanical`, `:Geospatial` (grouping related metrics)
     *   Helper objects: `:Function`, `:Key` (for defining computations and identifiers)
 
+    From `Sports_Data_Ontology.ttl`:
     ```turtle
     # Defines 'Activity' as a class, which is a specialized type of 'Timeseries'
     :Activity rdf:type owl:Class ;
@@ -53,13 +47,12 @@ Our example ontology for sports and performance data illustrates key components:
                :measuredInUnits "BPM" .                  # Specifies its unit of measurement
     ```
 
-
 *   **Object Properties (`owl:ObjectProperty`):** Define relationships *between* classes or individuals.
     *   `:containsActivity` (links `:ActivityDataframe` to `:Activity`)
     *   `:canBeComputedUsingFunction` (links a metric like `:HRDrift` to its calculation function `:calculateHRDrift`)
     *   `:functionRequiresMeasurements` (links a `:Function` to the `:MeasurementCategory` or specific measurements it needs as input)
 
-
+    From `Sports_Data_Ontology.ttl`:
     ```turtle
     # Defines a relationship 'containsLap'
     :containsLap rdf:type owl:ObjectProperty ;
@@ -67,13 +60,13 @@ Our example ontology for sports and performance data illustrates key components:
                  rdfs:range :Segment .   # A Lap is a type of Segment
     ```
 
-
 *   **Data Properties (`owl:DatatypeProperty`):** Define attributes of classes/individuals that have literal values (like strings, numbers, booleans).
-    *   `:measuredInUnits` (e.g., "BPM", "Watts", "USD")
+    *   `:measuredInUnits` (e.g., "BPM", "Watts", "Meters/Second", "Degrees")
     *   `:functionDefinition` (contains the actual Python code for a function)
     *   `:isPresentInDataset` (boolean flag indicating if a field is expected in the data)
     *   `:allowedValues` (e.g., for a categorical field like `:ActivityType`, specifying "Run", "Ride", "Swim")
 
+    From `Sports_Data_Ontology.ttl`:
     ```turtle
     # Defines 'functionDefinition' as a property that holds a string (the code)
     :functionDefinition rdf:type owl:DatatypeProperty ;
@@ -82,10 +75,11 @@ Our example ontology for sports and performance data illustrates key components:
     ```
 
 *   **Individuals (`owl:NamedIndividual`):** Represent specific instances or concrete concepts within your domain.
-    *   Specific metrics: `:Heartrate`, `:Power`, `:Pace`, `:StockPrice`
-    *   Specific functions: `:calculateHRDrift`, `:Plot2DFunction`, `:calculateCompoundInterest`
+    *   Specific metrics: `:Heartrate`, `:Power`, `:Pace`, `:Cadence`, `:Gradient`
+    *   Specific functions: `:calculateHRDrift`, `:calculateFunctionaThresholdPower`, `:computeMeanMaxCurve`, `calculateCriticalPower`
     *   Specific dataframes (as conceptual types): `:ActivityDataframe` (representing the primary dataset type for activities)
 
+    From `Sports_Data_Ontology.ttl`:
     ```turtle
     :calculateHRDrift rdf:type owl:NamedIndividual , :Function ; # It's a specific function
         :applicableToDataObject :Activity ; # It applies to Activity data
@@ -112,7 +106,7 @@ Our example ontology for sports and performance data illustrates key components:
         rdfs:comment "This function is used to measure cardiovascular drift..." .
     ```
 
-The key power here is the ability to define **custom functions** like `:calculateHRDrift` or `:calculatePaceFunction` directly within the ontology, including their Python code, required inputs, and descriptive comments. This ensures the LLM uses validated, domain-correct calculations rather than attempting to invent them.
+The key power here is the ability to define **custom functions** like `:calculateHRDrift` or `:calculatePaceFunction` directly within the ontology (as seen in `Sports_Data_Ontology.ttl`), including their Python code, required inputs, and descriptive comments. This ensures the LLM uses validated, domain-correct calculations rather than attempting to invent them.
 
 ## 3. Extracting Domain Knowledge: The `Dataframe Inspector` Agent
 
