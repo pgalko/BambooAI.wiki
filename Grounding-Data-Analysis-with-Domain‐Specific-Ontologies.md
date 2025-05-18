@@ -1,4 +1,4 @@
-# Knowledge Graph-Driven Data Analysis with BambooAI: Structure and Application 
+# Knowledge Graph-Driven Data Analysis: Structure and Application 
 
 **Objective:** To significantly enhance the accuracy, reliability, and domain-relevance of AI-driven data analysis by grounding Large Language Models (LLMs) with formally defined domain knowledge.
 
